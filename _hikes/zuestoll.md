@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Zuestoll
-coords: [47.1536, 9.2367]
+coords: [47.1541, 9.2855]
 year: 2025
 ---
 

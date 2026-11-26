@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Chaiserstuel
-coords: [46.8825, 8.4317]
+coords: [46.8771, 8.4680]
 year: 2025
 ---
 

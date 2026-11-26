@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Saxerlücke
-coords: [47.2536, 9.4239]
+coords: [47.2473, 9.4248]
 year: 2026
 ---
 

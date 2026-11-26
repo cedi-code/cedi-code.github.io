@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Ochsen
-coords: [46.6992, 7.4278]
+coords: [46.6988, 7.4186]
 year: 2026
 ---
 

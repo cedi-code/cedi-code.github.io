@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Göscheneralpsee
-coords: [46.6472, 8.4908]
+coords: [46.6453, 8.4844]
 year: 2025
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Panixerpass
-coords: [46.8639, 9.1042]
+coords: [46.8558, 9.1039]
 year: 2026
 ---
 

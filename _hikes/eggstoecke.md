@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Braunwald Eggstöcke
-coords: [46.9533, 8.9839]
+coords: [46.959845, 8.971642] 
 year: 2026
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Pilatus
-coords: [46.9794, 8.2561]
+coords: [46.9739, 8.2411]
 year: 2026
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: hike
 title: Kandersteg-Allmenalp
-coords: [46.4856, 7.6606]
+coords: [46.4927, 7.6482]
 year: 2026
 ---
 
