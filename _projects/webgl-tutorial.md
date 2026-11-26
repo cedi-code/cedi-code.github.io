@@ -1,7 +1,7 @@
 ---
 layout: project
 title: WebGL Tutorials :3
-eyeCatcher: /assets/gifs/webglTuto.gif
+eyeCatcher: /assets/gifs/webglTuto.webm
 github_url: https://github.com/cedi-code/webgl-tutorials
 live_url: /webgl-tutorials/
 date: 2025-06-01

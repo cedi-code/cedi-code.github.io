@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Rasterizer Algorithm Explanation
-eyeCatcher: /assets/gifs/rasterizerYt.gif
+eyeCatcher: /assets/gifs/rasterizerYt.webm
 youtube: https://youtu.be/t7Ztio8cwqM?si=qMSxhGlQQs0ESy0P
 date: 2019-11-01
 order: 2

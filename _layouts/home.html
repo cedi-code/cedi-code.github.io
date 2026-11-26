@@ -29,16 +29,20 @@ layout: default
         color: #fff;
     }
 
-    body::before {
+    #project-preview-video {
         position: fixed;
-        z-index: 0;
+        z-index: -1;
         inset: 0;
-        background-image: var(--project-preview-image, none);
-        background-position: center;
-        background-size: cover;
-        content: "";
-        opacity: 0.5;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        opacity: 0;
         pointer-events: none;
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    #project-preview-video.is-visible {
+        opacity: 0.7;
     }
 
     .page-content {
@@ -66,19 +70,27 @@ layout: default
 
 {{ content }}
 
+<video id="project-preview-video" muted loop playsinline preload="none"></video>
+
 <script>
-    const pageBody = document.body;
+    const previewVideo = document.getElementById('project-preview-video');
     const projectLinks = document.querySelectorAll('.project-link[data-preview]');
 
     const showPreview = (link) => {
-        pageBody.style.setProperty(
-            '--project-preview-image',
-            `url(${JSON.stringify(link.dataset.preview)})`
-        );
+        const previewUrl = link.dataset.preview;
+
+        if (previewVideo.src !== previewUrl) {
+            previewVideo.src = previewUrl;
+            previewVideo.load();
+        }
+
+        previewVideo.play();
+        previewVideo.classList.add('is-visible');
     };
 
     const hidePreview = () => {
-        pageBody.style.removeProperty('--project-preview-image');
+        previewVideo.classList.remove('is-visible');
+        previewVideo.pause();
     };
 
     projectLinks.forEach((link) => {

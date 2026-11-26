@@ -1,7 +1,7 @@
 ---
 layout: project
 title: WebGPU Image-splatter
-eyeCatcher: /assets/gifs/gs2d.gif
+eyeCatcher: /assets/gifs/gs2d.webm
 github_url: https://cedi-code.github.io/webgpu-img2splat/
 live_url: /webgpu-img2splat/
 blog_url: https://cedi-code.github.io/webgpu-img2splat/journey-intro.html

@@ -1,7 +1,7 @@
 ---
 layout: project
 title: VR Fingeralphabet trainer
-eyeCatcher: /assets/gifs/vralphabet.gif
+eyeCatcher: /assets/gifs/vralphabet.webm
 github_url: https://github.com/cpvrlab/vrTrainingFingerAlphabet
 youtube: https://youtu.be/Ahs1l0INA-w?si=KUqI6xoHWV-VkyAp
 date: 2020-03-01

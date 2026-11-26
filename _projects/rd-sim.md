@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Reaction Diffusion Simulator
-eyeCatcher: /assets/gifs/rdSim.gif
+eyeCatcher: /assets/gifs/rdSim.webm
 github_url: https://github.com/cedi-code/turing-pattern
 live_url: /turing-pattern/
 date: 2025-07-01

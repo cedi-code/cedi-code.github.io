@@ -3,6 +3,12 @@ layout: default
 ---
 
 {% include back_link.html %}
+<style>
+    body[a="dark"] video,
+    body[a="auto"] video {
+        filter: invert(1);
+    }
+</style>
 
 <article>
     <p class="post-meta">
@@ -13,7 +19,11 @@ layout: default
 
     {% if page.eyeCatcher %}
     <p>
-        <img src="{{ page.eyeCatcher | relative_url }}" alt="{{ page.title }} preview" loading="lazy">
+        {% if page.eyeCatcher contains ".webm" or page.eyeCatcher contains ".mp4" %}
+            <video src="{{ page.eyeCatcher | relative_url }}" autoplay loop muted playsinline style="max-width: 100%;"></video>
+        {% else %}
+            <img src="{{ page.eyeCatcher | relative_url }}" alt="{{ page.title }} preview" loading="lazy">
+        {% endif %}
     </p>
     {% endif %}
 

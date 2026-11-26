@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Projective Dynamics & Snoopy
-eyeCatcher: /assets/gifs/snoopy.gif
+eyeCatcher: /assets/gifs/snoopy.webm
 github_url: https://github.com/cedi-code/projective-dynamics-snoopy
 youtube: https://youtu.be/nbY2rH6XrAs?si=tnOr5u9Rd72f8YvI
 date: 2025-12-01
