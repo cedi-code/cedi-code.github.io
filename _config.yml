@@ -16,6 +16,9 @@ collections:
   projects:
     output: true
     permalink: /:collection/:path/
+  hikes:
+    output: true
+    permalink: /:collection/:path/
 
 exclude:
   - README.md

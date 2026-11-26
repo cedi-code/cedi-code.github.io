@@ -9,7 +9,7 @@ layout: default
 
 {% include menu_item.html collection=site.data.menu.entries %}
 
-<h2>Projects</h2>
+<h2>Favorite Projects</h2>
 
 <style>
     body {
@@ -67,6 +67,60 @@ layout: default
     </li>
     {% endfor %}
 </ul>
+
+<h2>Hikes in CH</h2>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<div id="hikes-map" style="width: 100%; height: 500px; border-radius: 8px; border: 1px solid #333; z-index: 10;"></div>
+
+<ul>
+    {% assign sorted_hikes = site.hikes | sort: "year" | reverse %}
+    {% for hike in sorted_hikes %}
+    <li>
+        <a href="{{ hike.url | relative_url }}">
+            {{ hike.title }}
+        </a>
+        {% if hike.year %} — {{ hike.year }}{% elsif hike.date %} — {{ hike.date | date: "%Y" }}{% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const map = L.map('hikes-map').setView([46.8182, 8.2275], 8);
+
+        // Historic Dufour Map tile layer (WMTS EPSG:3857)
+        L.tileLayer('https://wmts{s}.geo.admin.ch/1.0.0/ch.swisstopo.hiks-dufour/default/current/3857/{z}/{x}/{y}.png', {
+            subdomains: ['', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+            minZoom: 2,
+            maxZoom: 18,
+            attribution: '&copy; <a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener">swisstopo (Dufourkarte)</a>'
+        }).addTo(map);
+
+        // Markers dynamically populated from markdown files in _hikes/
+        const hikes = [
+            {% for hike in site.hikes %}
+            {% if hike.coords %}
+            {
+                name: {{ hike.title | jsonify }},
+                url: {{ hike.url | relative_url | jsonify }},
+                coords: [{{ hike.coords[0] }}, {{ hike.coords[1] }}]
+            }{% unless forloop.last %},{% endunless %}
+            {% endif %}
+            {% endfor %}
+        ];
+
+        hikes.forEach(hike => {
+            const marker = L.marker(hike.coords).addTo(map);
+            marker.bindTooltip(hike.name);
+            marker.on('click', () => {
+                window.location.href = hike.url;
+            });
+        });
+    });
+</script>
 
 {{ content }}
 
