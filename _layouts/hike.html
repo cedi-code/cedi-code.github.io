@@ -36,5 +36,55 @@ layout: default
         {% endif %}
     </p>
 
+    {% if page.review %}
+    <h2>Review</h2>
+    <table style="width: auto;">
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th colspan="5">Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% assign categories = "View quality|landscape,Technicality|technicality,Type II fun|type_2_fun" | split: "," %}
+            {% for item in categories %}
+                {% assign parts = item | split: "|" %}
+                {% assign label = parts[0] %}
+                {% assign key = parts[1] %}
+                {% assign val = page.review[key] %}
+                <tr>
+                    <td>{{ label }}</td>
+                    {% if val == nil or val < 0 %}
+                        <td colspan="5" style="text-align: center;">—</td>
+                    {% else %}
+                        {% for i in (1..5) %}
+                            <td style="text-align: center; border: none;">{% if i <= val %}▲{% else %}△{% endif %}</td>
+                        {% endfor %}
+                    {% endif %}
+                </tr>
+            {% endfor %}
+            <tr>
+                <td><strong>Total</strong></td>
+                <td colspan="5" style="text-align: center;">
+                    {%- if page.review.total == nil or page.review.total < 0 -%}
+                        —
+                    {%- else -%}
+                        {{ page.review.total }}/5
+                    {%- endif -%}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <details>
+        <summary style="cursor: pointer;">?</summary>
+        <p>$$\blacktriangle\,\blacktriangle\,\blacktriangle\,\blacktriangle\,\blacktriangle$$ means very good </p>
+        <p> $$\triangle\,\triangle\,\triangle\,\triangle\,\triangle$$ means very bad.</p>
+    </details>
+    {% endif %}
+
     {{ content }}
 </article>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: false}, {left: '$', right: '$', display: false}]});"></script>
