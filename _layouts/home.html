@@ -98,17 +98,30 @@ layout: default
 
 <div id="hikes-map" style="width: 100%; height: 500px; border-radius: 8px; border: 1px solid #333; z-index: 10;"></div>
 
+{% assign build_ts = site.time | date: "%s" %}
+{% assign hikes_by_year = site.hikes | group_by: "year" | sort: "name" | reverse %}
+{% for year_group in hikes_by_year %}
+<h3>{{ year_group.name }}</h3>
 <ul>
-    {% assign sorted_hikes = site.hikes | sort: "year" | reverse %}
+    {% assign sorted_hikes = year_group.items | sort: "date" | reverse %}
     {% for hike in sorted_hikes %}
-    <li>
-        <a href="{{ hike.url | relative_url }}">
-            {{ hike.title }}
-        </a>
-        {% if hike.year %} — {{ hike.year }}{% elsif hike.date %} — {{ hike.date | date: "%Y" }}{% endif %}
-    </li>
+        {% assign hike_ts = hike.date | date: "%s" %}
+        {% if hike_ts != build_ts %}
+        <li>
+            <a href="{{ hike.url | relative_url }}">{{ hike.title }}</a>
+        </li>
+        {% endif %}
+    {% endfor %}
+    {% for hike in sorted_hikes %}
+        {% assign hike_ts = hike.date | date: "%s" %}
+        {% if hike_ts == build_ts %}
+        <li>
+            <a href="{{ hike.url | relative_url }}">{{ hike.title }}</a>
+        </li>
+        {% endif %}
     {% endfor %}
 </ul>
+{% endfor %}
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
