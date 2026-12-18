@@ -4,6 +4,31 @@ layout: default
 
 {% include back_link.html %}
 
+{% if page.images.horizontal > 0 or page.images.vertical > 0 %}
+{% assign cdn_base = "https://cdn.jsdelivr.net/gh/cedi-code/hike-images@main/" | append: page.year | append: "/" | append: page.slug | append: "/" | append: page.slug %}
+{% if page.images.horizontal > 0 %}
+    {% assign bg_url = cdn_base | append: "_horizontal_1.webp" %}
+{% else %}
+    {% assign bg_url = cdn_base | append: "_vertical_1.webp" %}
+{% endif %}
+<style>
+    body {
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        background: url("{{ bg_url }}") center / cover no-repeat;
+        {% unless page.images.horizontal > 0 %}transform: scale(1.2);{% endunless %}
+        opacity: 0.15;
+        pointer-events: none;
+    }
+</style>
+{% endif %}
+
 <article>
     {% if page.date or page.year %}
     <p class="post-meta">
@@ -16,7 +41,6 @@ layout: default
     {% if page.coords %}
     <p>Coords: {{ page.coords | join: ", " }}</p>
     {% endif %}
-    wip: images will be added
     {% if page.eyeCatcher %}
     <p>
         {% if page.eyeCatcher contains ".webm" or page.eyeCatcher contains ".mp4" %}
@@ -82,7 +106,29 @@ layout: default
     </details>
     {% endif %}
 
+    <h3>Desc</h3>
     {{ content }}
+
+    {% if page.images %}
+    <h2>Images</h2>
+    {% assign cdn_base = "https://cdn.jsdelivr.net/gh/cedi-code/hike-images@main/" | append: page.year | append: "/" | append: page.slug | append: "/" | append: page.slug %}
+    <div style="display: flex; flex-direction: column; gap: 8px; margin: 1rem 0;">
+        {% if page.images.vertical > 0 %}
+        <div style="display: flex; gap: 8px;">
+            {% for i in (1..page.images.vertical) %}
+            <img src="{{ cdn_base }}_vertical_{{ i }}.webp" alt="{{ page.title }}" loading="lazy" style="flex: 1 1 0; min-width: 0; width: 100%; height: auto;">
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% if page.images.horizontal > 0 %}
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            {% for i in (1..page.images.horizontal) %}
+            <img src="{{ cdn_base }}_horizontal_{{ i }}.webp" alt="{{ page.title }}" loading="lazy" style="width: 100%; height: auto;">
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
 </article>
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
